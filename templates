@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Animal Classification</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h1>🐄 Cattle vs Buffalo Detection</h1>
+
+    <form action="/predict" method="POST" enctype="multipart/form-data">
+        <input type="file" name="file" required>
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if prediction %}
+        <h2>Prediction: {{ prediction }}</h2>
+        <h3>Confidence: {{ confidence }}%</h3>
+        <img src="{{ image }}" width="300">
+    {% endif %}
+</body>
+</html>
